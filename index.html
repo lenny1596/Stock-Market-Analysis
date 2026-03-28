@@ -6,7 +6,7 @@
     <title>Stock Market Website</title>
     <link rel="stylesheet" href="style.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script defer src="js/main.js"></script>
+    <script defer src="js/api.js"></script>
   </head>
   <body>
     <header>
@@ -19,10 +19,10 @@
           <section class="chart-section">
             <h2>Stock Chart</h2>
             <div class="chart-controls">
-              <button data-range="1month">1 Month</button>
-              <button data-range="3month">3 Months</button>
-              <button data-range="1year">1 Year</button>
-              <button data-range="5year">5 Years</button>
+              <button data-range="1mo">1 Month</button>
+              <button data-range="3mo">3 Months</button>
+              <button data-range="1y">1 Year</button>
+              <button data-range="5y">5 Years</button>
             </div>
             <canvas id="stock-chart"></canvas>
           </section>
