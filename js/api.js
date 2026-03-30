@@ -39,10 +39,10 @@ async function fetchStockData(stock, range) {
       new Date(ts * 1000).toLocaleDateString(),
     );
 
-    console.log(`Chart Data for ${stock} and range ${range}:`, {
-      labels,
-      values: value,
-    });
+    // console.log(`Chart Data for ${stock} and range ${range}:`, {
+    //   labels,
+    //   values: value,
+    // });
 
     // return stock data for chart
     return { labels, values: value };
@@ -54,7 +54,7 @@ async function fetchStockData(stock, range) {
 
 /**
  * Fetch bookvalue and profit for all stocks
- * @returns {Promise<Array>} - array of stocks with bookvalue and profit
+ * @returns {Promise<Object>} - stocks with bookvalue and profit
  * @throws {Error} - if API request fails
  */
 
@@ -69,11 +69,11 @@ async function fetchStockStats() {
     }
 
     // return stats data
-    console.log("Stock stats data:", statsDataCache.stocksStatsData);
-    return statsDataCache.stocksStatsData;
+    // console.log("Stock stats data:", statsDataCache.stocksStatsData);
+    return statsDataCache.stocksStatsData[0];
   } catch (error) {
     console.log("Error fetching stock stats data:", error);
-    return [];
+    return {};
   }
 }
 
@@ -103,7 +103,7 @@ async function fetchStockProfile(stock) {
     }
 
     // return profile data
-    console.log("Stock profile data:", profileData);
+    // console.log("Stock profile data:", profileData);
     return profileData;
   } catch (error) {
     console.log("Error fetching stock profile data:", error);
