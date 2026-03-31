@@ -1,10 +1,12 @@
+import { fetchStockStats } from "./api.js";
+
 /**
  * Function to render the list of stocks
- * @param {Function} fetchStockStats - function to fetch the list of stocks
+ * @param {Function} onStockClick - callback function to be called when a stock is clicked
  * @returns {void}
  */
 
-async function renderStockList(fetchStockStats) {
+async function renderStockList(onStockClick) {
   try {
     // fetch the list of stocks by calling the api function
     const stocks = await fetchStockStats();
@@ -47,8 +49,11 @@ async function renderStockList(fetchStockStats) {
     stockList.addEventListener("click", (event) => {
       const clickedItem = event.target.closest(".stock-item");
       if (!clickedItem) return;
-      const stock = clickedItem.dataset.stock;
-      console.log("Selected stock:", stock);
+      const selectedStock = clickedItem.dataset.stock;
+      console.log("Selected stock:", selectedStock);
+
+      // call the callback function with the selected stock
+      onStockClick(selectedStock);
     });
   } catch (error) {
     console.error("Error rendering stock list:", error);
