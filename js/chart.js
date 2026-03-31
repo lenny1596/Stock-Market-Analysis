@@ -10,6 +10,13 @@ import { fetchStockData } from "./api.js";
 // create a chart instance
 let chartInstance = null;
 
+// function to calculate the peak and lowest values
+function calculatePeakandLowest(values) {
+  const peak = Math.max(...values);
+  const lowest = Math.min(...values);
+  return { peak, lowest };
+}
+
 // create the async function to render the chart based on the stock and range
 async function renderChart(stock, range) {
   try {
@@ -25,6 +32,9 @@ async function renderChart(stock, range) {
     if (chartInstance) {
       chartInstance.destroy();
     }
+
+    // calculate peak and low
+    const { peak, lowest } = calculatePeakandLowest(values);
 
     // create a new chart
     const ctx = document.getElementById("stock-chart");
@@ -52,6 +62,20 @@ async function renderChart(stock, range) {
               color: "#fff",
               font: {
                 size: 14,
+              },
+              // generate labels dynamically with stock name, peak value, and lowest value
+              generateLabels: function (chart) {
+                const dataset = chart.data.datasets;
+                return [
+                  {
+                    text: `${stock} | Peak Value: $${peak.toFixed(2)} | Lowest Value: $${lowest.toFixed(2)}`,
+                    strokeStyle: dataset[0].borderColor,
+                    fillStyle: dataset[0].borderColor,
+                    fontColor: "#fff",
+                    index: 0,
+                    hidden: false,
+                  },
+                ];
               },
             },
           },
