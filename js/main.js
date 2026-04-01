@@ -1,7 +1,6 @@
-import { renderStockList } from "./stockList.js";
 import { renderChart } from "./chart.js";
-
-renderChart("AAPL", "1mo");
+import { renderStockList } from "./stockList.js";
+import { renderStockDetails } from "./stockDetail.js";
 
 // State variables - track current stock and range
 let currentStock = "AAPL";
@@ -18,6 +17,8 @@ async function initApp() {
     console.log("current stock:", currentStock);
     currentRange = "1mo"; // set default range to 1 month for new stock
     await renderChart(currentStock, currentRange);
+    // re-render stock profile when a new stock is clicked
+    await renderStockDetails(currentStock);
   });
 
   // event listener for range buttons
@@ -29,6 +30,9 @@ async function initApp() {
       await renderChart(currentStock, currentRange);
     });
   });
+
+  // render stock profile
+  await renderStockDetails(currentStock);
 }
 
 // call the initApp function when the DOM is loaded
